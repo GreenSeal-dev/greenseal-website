@@ -91,7 +91,7 @@ Three specialized subagents live in `.claude/agents/` (which is excluded from th
 
 ### Active content plan
 
-The current blog pipeline is tracked in [`.claude/docs/blog-plan-2026-08.md`](.claude/docs/blog-plan-2026-08.md) (August–September 2026 series). Check it before starting new blog work to avoid duplicating a scheduled topic, and update its Status column as posts move through the pipeline.
+The blog pipeline is tracked in [`.claude/docs/blog-plan.md`](.claude/docs/blog-plan.md) as an ordered backlog of post ideas, with no fixed dates. Take the top unblocked item, update its Status as it moves through the pipeline, and move it to the Published table when it ships. Check the Published list before starting new blog work to avoid repeating an angle.
 
 ## Key Details
 
