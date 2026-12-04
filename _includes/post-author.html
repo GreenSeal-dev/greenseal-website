@@ -1,0 +1,25 @@
+{% comment %}
+  Renders blog post author information, looking each author up in site.team by title.
+  `author` may be a single name or a YAML list. Unknown names fall back to plain text.
+  Usage: {% include post-author.html part="byline|box|meta|jsonld" %}
+{% endcomment %}{% assign post_author_names = page.author | join: "," | split: "," %}{% case include.part %}{% when "byline" %}{% for raw_name in post_author_names %}{% assign name = raw_name | strip %}{% assign profile = site.team | where: "title", name | first %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{% if profile %}<a href="{{ profile.url | relative_url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}{% endfor %}{% when "box" %}{% for raw_name in post_author_names %}{% assign name = raw_name | strip %}{% assign profile = site.team | where: "title", name | first %}{% if profile %}
+<div class="post-author-box">
+  {% if profile.image %}<img class="post-author-image" src="{{ profile.thumbnail | default: profile.image | relative_url }}" alt="{{ name }}" width="64" height="64" loading="lazy" decoding="async">{% endif %}
+  <div class="post-author-body">
+    <p class="post-author-name"><a href="{{ profile.url | relative_url }}">{{ name }}</a></p>
+    {% if profile.jobtitle %}<p class="post-author-jobtitle">{{ profile.jobtitle }}</p>{% endif %}
+    {% if profile.excerpt %}<div class="post-author-bio">{{ profile.excerpt | remove: "<!--more-->" | strip }}</div>{% endif %}
+    {% if profile.linkedinurl or profile.websiteurl %}<p class="post-author-links">{% if profile.linkedinurl %}<a href="{{ profile.linkedinurl }}" target="_blank" rel="noreferrer">LinkedIn</a>{% endif %}{% if profile.linkedinurl and profile.websiteurl %} · {% endif %}{% if profile.websiteurl %}<a href="{{ profile.websiteurl }}" target="_blank" rel="noreferrer">Website</a>{% endif %}</p>{% endif %}
+  </div>
+</div>{% endif %}{% endfor %}{% when "meta" %}{% for raw_name in post_author_names %}{% assign name = raw_name | strip %}{% assign profile = site.team | where: "title", name | first %}
+  <meta property="article:author" content="{% if profile %}{{ profile.url | absolute_url }}{% else %}{{ name }}{% endif %}">{% endfor %}
+  <meta name="author" content="{% for raw_name in post_author_names %}{% assign name = raw_name | strip %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ name }}{% endfor %}">{% when "jsonld" %}[{% for raw_name in post_author_names %}{% assign name = raw_name | strip %}{% assign profile = site.team | where: "title", name | first %}
+      {
+        "@type": "Person",
+        "name": {{ name | jsonify }}{% if profile %},
+        "url": {{ profile.url | absolute_url | jsonify }}{% if profile.jobtitle %},
+        "jobTitle": {{ profile.jobtitle | jsonify }}{% endif %}{% if profile.image %},
+        "image": {{ profile.image | absolute_url | jsonify }}{% endif %}{% assign same_as = "" | split: "" %}{% if profile.linkedinurl %}{% assign same_as = same_as | push: profile.linkedinurl %}{% endif %}{% if profile.websiteurl %}{% assign same_as = same_as | push: profile.websiteurl %}{% endif %}{% if same_as.size > 0 %},
+        "sameAs": {{ same_as | jsonify }}{% endif %}{% endif %}
+      }{% unless forloop.last %},{% endunless %}{% endfor %}
+    ]{% endcase %}

@@ -2,6 +2,7 @@
 title: "Luís Cruz"
 date: 2018-11-19T10:47:58+10:00
 image: "images/team/luis-cruz.png"
+thumbnail: "images/team/luis-cruz-thumb.webp"
 jobtitle: "Founder · Green Software & AI Expert"
 linkedinurl: "https://www.linkedin.com/in/luismirandacruz/"
 websiteurl: "https://luiscruz.github.io"

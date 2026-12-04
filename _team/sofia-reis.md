@@ -2,6 +2,7 @@
 title: "Sofia Reis"
 date: 2026-04-14T00:00:00+00:00
 image: "images/team/sofia-reis.jpg"
+thumbnail: "images/team/sofia-reis-thumb.webp"
 jobtitle: "Security Expert"
 websiteurl: "https://sofiaoreis.com/en/consulting"
 promoted: true
