@@ -11,3 +11,40 @@
     }
   }
 }
+
+// Blog post author box (blog layout reuses .service-single)
+.post-author-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $secondary;
+  .post-author-image {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .post-author-body {
+    min-width: 0;
+    p {
+      margin-bottom: 0.25rem;
+    }
+  }
+  .post-author-name {
+    font-weight: 700;
+  }
+  .post-author-jobtitle {
+    color: $steel;
+    font-size: 0.9rem;
+  }
+  .post-author-bio p {
+    font-size: 0.95rem;
+    margin: 0.5rem 0;
+  }
+  .post-author-links {
+    font-size: 0.9rem;
+  }
+}

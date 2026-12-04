@@ -19,7 +19,7 @@ bodyClass: "page-basic"
                     {% if page.author %}
                       {% if page.date %} · {% endif %}
                       <span class="post-author">
-                        {{ page.author }}
+                        {% include post-author.html part="byline" %}
                       </span>
                     {% endif %}
                     </i></small>
@@ -32,6 +32,7 @@ bodyClass: "page-basic"
                 </div>
                 {% if parts.size > 1 %}<div class="footnotes"{{ parts[1] | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}{% endif %}
                 </div>
+                {% if page.author %}{% include post-author.html part="box" %}{% endif %}
                 <div class="mt-4 pt-4 border-top">
                   <p><strong>Want to reduce the energy footprint of your software?</strong><br/>
                   GreenSeal.dev helps engineering teams measure and cut energy consumption across AI and cloud systems, grounded in peer-reviewed research.
